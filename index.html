@@ -25,6 +25,7 @@
     animation: flutter ease-in-out infinite alternate;
     filter: drop-shadow(0 0 6px rgba(255,255,255,.35));
   }
+  .bfly.swirl { animation: none !important; }
   .b1 { animation-name: flutter; }
   .b2 { animation-name: drift2; }
   .b3 { animation-name: drift3; }
@@ -592,6 +593,7 @@
 
   var rotY = 0.6, rotVel = 0.18, dragging = false, lastX = 0, lastT = 0;
   var burstStartAt = null, currentBurst = 0, snowBoost = false;
+  var swirlAngle = 0, swirlActive = false;
   var downX = 0, downY = 0, downTime = 0, moved = 0;
 
   canvas.addEventListener('pointerdown', function (e) {
@@ -621,6 +623,41 @@
     if (burstStartAt !== null || letterOverlay.classList.contains('show')) return;
     burstStartAt = performance.now();
     snowBoost = true;
+    captureButterflies();
+  }
+
+  var bflyEls = null;
+  function captureButterflies() {
+    if (!bflyEls) bflyEls = document.querySelectorAll('.bfly');
+    for (var i = 0; i < bflyEls.length; i++) {
+      var el = bflyEls[i];
+      el._bx = el.offsetLeft + el.offsetWidth / 2;
+      el._by = el.offsetTop + el.offsetHeight / 2;
+      el.classList.add('swirl');
+    }
+  }
+  function updateButterflySwirl(now) {
+    if (!bflyEls) return;
+    var scy = topY + treeH * 0.45;
+    for (var i = 0; i < bflyEls.length; i++) {
+      var el = bflyEls[i];
+      if (el._bx === undefined) continue;
+      var dx3 = el._bx - CX, dy3 = el._by - scy;
+      var dist3 = Math.hypot(dx3, dy3);
+      var factor3 = 0.35 + 140 / (dist3 + 120);
+      var aa3 = Math.atan2(dy3, dx3) + swirlAngle * factor3;
+      var nr3 = dist3 * (1 + 0.08 * Math.sin(now * 0.003 + i * 1.7));
+      var nx = CX + Math.cos(aa3) * nr3;
+      var ny = scy + Math.sin(aa3) * nr3;
+      el.style.transform = 'translate(' + (nx - el._bx) + 'px,' + (ny - el._by) + 'px) rotate(' + (swirlAngle * factor3 * 57.3) + 'deg)';
+    }
+  }
+  function clearButterflySwirl() {
+    if (!bflyEls) return;
+    for (var i = 0; i < bflyEls.length; i++) {
+      bflyEls[i].style.transform = '';
+      bflyEls[i].classList.remove('swirl');
+    }
   }
 
   function isOnTree(x, y) {
@@ -744,12 +781,20 @@
     if (burstStartAt !== null) {
       var bp = Math.min(1, (now - burstStartAt) / 1100);
       currentBurst = bp * bp;
+      swirlAngle = 2.2 * (1 - (1 - bp) * (1 - bp));
+      swirlActive = true;
       if (bp >= 1) {
         burstStartAt = null;
         currentBurst = 0;
         openLetter();
       }
+    } else if (swirlAngle > 0.01) {
+      swirlAngle *= Math.exp(-dt * 1.8);
+    } else if (swirlActive) {
+      swirlActive = false;
+      clearButterflySwirl();
     }
+    if (swirlActive) updateButterflySwirl(now);
 
     ctx.clearRect(0, 0, W, H);
 
@@ -762,8 +807,18 @@
       if (s.x > 1.02) s.x = -0.02;
       if (s.x < -0.02) s.x = 1.02;
       ctx.globalAlpha = snowBoost ? 0.9 : 0.55;
+      var drawX = s.x * W, drawY = s.y * H;
+      if (swirlAngle > 0.01) {
+        var scy2 = topY + treeH * 0.45;
+        var dx2 = drawX - CX, dy2 = drawY - scy2;
+        var dist2 = Math.hypot(dx2, dy2);
+        var aa2 = Math.atan2(dy2, dx2) + swirlAngle * (0.35 + 140 / (dist2 + 120));
+        var nr2 = dist2 * (1 + 0.10 * Math.sin(now * 0.004 + s.phase));
+        drawX = CX + Math.cos(aa2) * nr2;
+        drawY = scy2 + Math.sin(aa2) * nr2;
+      }
       ctx.beginPath();
-      ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+      ctx.arc(drawX, drawY, s.r, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;

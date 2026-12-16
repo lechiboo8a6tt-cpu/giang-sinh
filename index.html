@@ -786,10 +786,13 @@
       if (bp >= 1) {
         burstStartAt = null;
         currentBurst = 0;
+        swirlAngle = 0;
+        swirlActive = false;
+        clearButterflySwirl();
         openLetter();
       }
     } else if (swirlAngle > 0.01) {
-      swirlAngle *= Math.exp(-dt * 1.8);
+      swirlAngle *= Math.exp(-dt * 6);
     } else if (swirlActive) {
       swirlActive = false;
       clearButterflySwirl();

@@ -189,7 +189,7 @@
   }
   .envelope .flap {
     position: absolute; left: 0; right: 0; top: 0; height: 52%;
-    background: linear-gradient(180deg, #ef233c, #c9184a);
+    background: linear-gradient(180deg, #d90429, #8f0f2e);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top center;
     transition: transform .65s ease;
@@ -201,7 +201,7 @@
   .envelope.open .flap { transform: rotateX(168deg); }
   .envelope .seal2 {
     position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
-    width: 34px; height: 34px; border-radius: 50%;
+    width: 28px; height: 28px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ffd76a, #c98a12 75%);
     box-shadow: 0 3px 10px rgba(0,0,0,.4);
     display: flex; align-items: center; justify-content: center;
@@ -318,11 +318,11 @@
     color: rgba(255,255,255,.88); font-style: italic; font-size: 12.5px;
     text-shadow: 0 1px 6px rgba(0,0,0,.35);
   }
-  .art.a1 { background: linear-gradient(140deg, #ff8fab, #d90429); }
-  .art.a2 { background: linear-gradient(140deg, #ffd76a, #ff7a59); }
-  .art.a3 { background: linear-gradient(140deg, #7ee2a0, #1e7d46); }
-  .art.a4 { background: linear-gradient(140deg, #8ec5ff, #38618c); }
-  .art.a5 { background: linear-gradient(140deg, #d3a6ff, #7b2ff7); }
+  .art.a1 { background: radial-gradient(circle at 70% 28%, #fff3b0 0 12%, transparent 13%), linear-gradient(180deg, #ffb3c6 0%, #ff6b9d 45%, #c9184a 100%); }
+  .art.a2 { background: radial-gradient(circle at 50% 115%, #fff3b0 0 30%, transparent 31%), linear-gradient(180deg, #ffd76a, #ff7a59); }
+  .art.a3 { background: radial-gradient(ellipse at 50% -10%, rgba(126,231,160,.9), transparent 55%), linear-gradient(180deg, #14532d, #052e16); }
+  .art.a4 { background: radial-gradient(circle at 72% 22%, #e8f6ff 0 9%, transparent 10%), linear-gradient(180deg, #274b73, #0b1e33); }
+  .art.a5 { background: radial-gradient(circle at 30% 80%, #ffb3d9 0 16%, transparent 17%), linear-gradient(160deg, #8e6cc8, #4c1d95); }
   .photo .art, #lbArt { box-shadow: inset 0 -18px 24px rgba(0,0,0,.25), inset 0 10px 18px rgba(255,255,255,.35); }
   .photo.p1 { left: 17%; top: 13%; transform: rotate(-5deg); }
   .photo.p2 { left: 23%; top: 31%; transform: rotate(3deg); width: 72px; z-index: 2; }
@@ -655,11 +655,12 @@
       var dx3 = el._bx - CX, dy3 = el._by - scy;
       var dist3 = Math.hypot(dx3, dy3);
       var factor3 = 0.35 + 140 / (dist3 + 120);
-      var aa3 = Math.atan2(dy3, dx3) + swirlAngle * factor3;
+      var swayB = Math.sin(now * 0.00045) * 0.38;
+      var aa3 = Math.atan2(dy3, dx3) + swayB * factor3;
       var nr3 = dist3 * (1 + 0.08 * Math.sin(now * 0.003 + i * 1.7));
       var nx = CX + Math.cos(aa3) * nr3;
       var ny = scy + Math.sin(aa3) * nr3;
-      el.style.transform = 'translate(' + (nx - el._bx) + 'px,' + (ny - el._by) + 'px) rotate(' + (swirlAngle * factor3 * 57.3) + 'deg)';
+      el.style.transform = 'translate(' + (nx - el._bx) + 'px,' + (ny - el._by) + 'px) rotate(' + (swayB * factor3 * 57.3) + 'deg)';
     }
   }
   function clearButterflySwirl() {
@@ -690,11 +691,12 @@
       var dx4 = el._bx - CX, dy4 = el._by - scy;
       var dist4 = Math.hypot(dx4, dy4);
       var factor4 = 0.35 + 140 / (dist4 + 120);
-      var aa4 = Math.atan2(dy4, dx4) + swirlAngle * factor4;
+      var swayAng = Math.sin(now * 0.00045) * 0.38;
+      var aa4 = Math.atan2(dy4, dx4) + swayAng * factor4;
       var nr4 = dist4 * (1 + 0.10 * Math.sin(now * 0.0016 + i * 1.9));
       var nx4 = CX + Math.cos(aa4) * nr4;
       var ny4 = scy + Math.sin(aa4) * nr4;
-      el.style.transform = 'translate(' + (nx4 - el._bx) + 'px,' + (ny4 - el._by) + 'px) rotate(' + (el._baseRot + swirlAngle * factor4 * 57.3) + 'deg)';
+      el.style.transform = 'translate(' + (nx4 - el._bx) + 'px,' + (ny4 - el._by) + 'px) rotate(' + (el._baseRot + swayAng * factor4 * 57.3) + 'deg)';
     }
   }
   function clearPhotoOrbit() {
@@ -727,6 +729,15 @@
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
       var pr = project(p, drawDots._cos, drawDots._sin);
+      if (treeGone) {
+        var scy3 = H * 0.5;
+        var dx5 = pr[0] - CX, dy5 = pr[1] - scy3;
+        var dist5 = Math.hypot(dx5, dy5);
+        var aa5 = Math.atan2(dy5, dx5) + swirlAngle * (0.35 + 140 / (dist5 + 120));
+        var nr5 = dist5 * 1.12;
+        pr[0] = CX + Math.cos(aa5) * nr5;
+        pr[1] = scy3 + Math.sin(aa5) * nr5;
+      }
       if (currentBurst > 0 && p.bAmp) {
         pr[0] += Math.cos(p.bAng) * p.bAmp * currentBurst * pr[2];
         pr[1] += Math.sin(p.bAng) * p.bAmp * currentBurst * pr[2];
@@ -856,7 +867,7 @@
       if (s.y > 1.02) { s.y = -0.02; s.x = Math.random(); }
       if (s.x > 1.02) s.x = -0.02;
       if (s.x < -0.02) s.x = 1.02;
-      ctx.globalAlpha = snowBoost ? 1 : 0.55;
+      ctx.globalAlpha = treeGone ? 0.25 : (snowBoost ? 1 : 0.55);
       var drawX = s.x * W, drawY = s.y * H;
       if (swirlAngle > 0.01) {
         var scy2 = topY + treeH * 0.45;
@@ -883,14 +894,12 @@
 
     drawSnowGround();
 
-    if (!treeGone) {
-      ctx.globalCompositeOperation = 'lighter';
-      drawDots(dots, now, true);
-      drawDots(garland, now, false);
-      ctx.globalCompositeOperation = 'source-over';
-      drawDots(ornaments, now, false);
-      drawStar(now);
-    }
+    ctx.globalCompositeOperation = 'lighter';
+    drawDots(dots, now, true);
+    drawDots(garland, now, false);
+    ctx.globalCompositeOperation = 'source-over';
+    drawDots(ornaments, now, false);
+    if (!treeGone) drawStar(now);
   }
   requestAnimationFrame(frame);
 
@@ -909,6 +918,7 @@
     envelopeWrap.classList.remove('gone');
     letterCard.classList.remove('show');
     letterOverlay.classList.add('show');
+    treePrompt.classList.remove('show');
     capturePhotos();
   }
   envelope.addEventListener('click', function () {
@@ -922,6 +932,7 @@
     letterOverlay.classList.remove('show');
     snowBoost = false;
     treeGone = false;
+    treePrompt.classList.add('show');
     clearPhotoOrbit();
   });
   var photoEls = document.querySelectorAll('.photo');

@@ -25,6 +25,19 @@
     animation: flutter ease-in-out infinite alternate;
     filter: drop-shadow(0 0 6px rgba(255,255,255,.35));
   }
+  .b1 { animation-name: flutter; }
+  .b2 { animation-name: drift2; }
+  .b3 { animation-name: drift3; }
+  .b4 { animation-name: drift4; }
+  .b5 { animation-name: drift5; }
+  @keyframes drift2 { 0% { transform: translate(0,0) rotate(5deg); } 50% { transform: translate(-16px,-12px) rotate(-6deg); } 100% { transform: translate(8px,10px) rotate(3deg); } }
+  @keyframes drift3 { 0% { transform: translate(0,0) rotate(-4deg); } 50% { transform: translate(10px,14px) rotate(7deg); } 100% { transform: translate(-12px,-8px) rotate(-3deg); } }
+  @keyframes drift4 { 0% { transform: translate(0,0) rotate(6deg); } 50% { transform: translate(-10px,16px) rotate(-5deg); } 100% { transform: translate(12px,-10px) rotate(4deg); } }
+  @keyframes drift5 { 0% { transform: translate(0,0) rotate(-5deg); } 50% { transform: translate(16px,-8px) rotate(8deg); } 100% { transform: translate(-8px,12px) rotate(-6deg); } }
+  .bfly .wing-l { transform-box: fill-box; transform-origin: 100% 50%; animation: flapL var(--flap, .24s) ease-in-out infinite alternate; }
+  .bfly .wing-r { transform-box: fill-box; transform-origin: 0% 50%; animation: flapR var(--flap, .24s) ease-in-out infinite alternate; }
+  @keyframes flapL { from { transform: scaleX(1); } to { transform: scaleX(.42); } }
+  @keyframes flapR { from { transform: scaleX(1); } to { transform: scaleX(.42); } }
   @keyframes flutter {
     from { transform: translateY(0) rotate(-7deg); }
     to   { transform: translateY(-14px) rotate(7deg); }
@@ -355,11 +368,11 @@
 <canvas id="treeCanvas"></canvas>
 
 <!-- Butterflies drifting around the tree -->
-<svg class="bfly" style="left:33%;top:40%;width:48px;animation-duration:3.2s" viewBox="0 0 40 30"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15 C30 28, 38 24, 34 15 C38 6, 30 2, 20 15" fill="none" stroke="#ffd76a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#ffd76a"/></svg>
-<svg class="bfly" style="left:59%;top:31%;width:52px;animation-duration:3.9s" viewBox="0 0 40 30"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15 C30 28, 38 24, 34 15 C38 6, 30 2, 20 15" fill="none" stroke="#ffb3d9" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#ffb3d9"/></svg>
-<svg class="bfly" style="left:77%;top:38%;width:46px;animation-duration:2.8s" viewBox="0 0 40 30"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15 C30 28, 38 24, 34 15 C38 6, 30 2, 20 15" fill="none" stroke="#eaf6ff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#eaf6ff"/></svg>
-<svg class="bfly" style="left:62%;top:47%;width:42px;animation-duration:3.5s" viewBox="0 0 40 30"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15 C30 28, 38 24, 34 15 C38 6, 30 2, 20 15" fill="none" stroke="#ff9e7a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#ff9e7a"/></svg>
-<svg class="bfly" style="left:43%;top:50%;width:30px;animation-duration:3.1s" viewBox="0 0 40 30"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15 C30 28, 38 24, 34 15 C38 6, 30 2, 20 15" fill="none" stroke="#a8e6c9" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#a8e6c9"/></svg>
+<svg class="bfly b1" style="left:33%;top:40%;width:48px;animation-duration:3.2s;--flap:.22s" viewBox="0 0 40 30"><g class="wing-l"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15" fill="none" stroke="#ffd76a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><g class="wing-r"><path d="M20 15 C30 2, 38 6, 34 15 C38 24, 30 28, 20 15" fill="none" stroke="#ffd76a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><path d="M20 11 C17 6, 14 3, 11 2 M20 11 C23 6, 26 3, 29 2" fill="none" stroke="#ffd76a" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#ffd76a"/></svg>
+<svg class="bfly b2" style="left:59%;top:31%;width:52px;animation-duration:3.9s;--flap:.3s" viewBox="0 0 40 30"><g class="wing-l"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15" fill="none" stroke="#ffb3d9" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><g class="wing-r"><path d="M20 15 C30 2, 38 6, 34 15 C38 24, 30 28, 20 15" fill="none" stroke="#ffb3d9" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><path d="M20 11 C17 6, 14 3, 11 2 M20 11 C23 6, 26 3, 29 2" fill="none" stroke="#ffb3d9" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#ffb3d9"/></svg>
+<svg class="bfly b3" style="left:77%;top:38%;width:46px;animation-duration:2.8s;--flap:.26s" viewBox="0 0 40 30"><g class="wing-l"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15" fill="none" stroke="#eaf6ff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><g class="wing-r"><path d="M20 15 C30 2, 38 6, 34 15 C38 24, 30 28, 20 15" fill="none" stroke="#eaf6ff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><path d="M20 11 C17 6, 14 3, 11 2 M20 11 C23 6, 26 3, 29 2" fill="none" stroke="#eaf6ff" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#eaf6ff"/></svg>
+<svg class="bfly b4" style="left:62%;top:47%;width:42px;animation-duration:3.5s;--flap:.34s" viewBox="0 0 40 30"><g class="wing-l"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15" fill="none" stroke="#ff9e7a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><g class="wing-r"><path d="M20 15 C30 2, 38 6, 34 15 C38 24, 30 28, 20 15" fill="none" stroke="#ff9e7a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><path d="M20 11 C17 6, 14 3, 11 2 M20 11 C23 6, 26 3, 29 2" fill="none" stroke="#ff9e7a" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#ff9e7a"/></svg>
+<svg class="bfly b5" style="left:43%;top:50%;width:30px;animation-duration:3.1s;--flap:.2s" viewBox="0 0 40 30"><g class="wing-l"><path d="M20 15 C10 2, 2 6, 6 15 C2 24, 10 28, 20 15" fill="none" stroke="#a8e6c9" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><g class="wing-r"><path d="M20 15 C30 2, 38 6, 34 15 C38 24, 30 28, 20 15" fill="none" stroke="#a8e6c9" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 3.2"/></g><path d="M20 11 C17 6, 14 3, 11 2 M20 11 C23 6, 26 3, 29 2" fill="none" stroke="#a8e6c9" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="20" cy="15" rx="1.6" ry="6" fill="#a8e6c9"/></svg>
 
 <div id="treePrompt">Chạm vào cây thông nhé 🎄</div>
 
@@ -636,17 +649,46 @@
   }
   drawDots._cos = 1; drawDots._sin = 0;
 
+  var starSparkles = [];
+  for (var si = 0; si < 26; si++) {
+    starSparkles.push({ a: Math.random() * Math.PI * 2, r: 26 + Math.random() * 46, sp: 0.0004 + Math.random() * 0.0009, ph: Math.random() * Math.PI * 2 });
+  }
   function drawStar(now) {
-    var pulse = 1 + 0.10 * Math.sin(now * 0.004);
+    var pulse = 1 + 0.12 * Math.sin(now * 0.004);
+    var pulse2 = 1 + 0.18 * Math.sin(now * 0.0027 + 1.2);
     var cy = topY - 8;
     var R = 26 * pulse;
     ctx.save();
-    var glow = ctx.createRadialGradient(CX, cy, 0, CX, cy, 64 * pulse);
+    var glow = ctx.createRadialGradient(CX, cy, 0, CX, cy, 72 * pulse2);
     glow.addColorStop(0, 'rgba(255,244,214,0.85)');
     glow.addColorStop(0.35, 'rgba(255,200,100,0.30)');
     glow.addColorStop(1, 'rgba(255,200,100,0)');
     ctx.fillStyle = glow;
-    ctx.beginPath(); ctx.arc(CX, cy, 64 * pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(CX, cy, 72 * pulse2, 0, Math.PI * 2); ctx.fill();
+    // slowly rotating light rays
+    ctx.globalAlpha = 0.45 + 0.25 * Math.sin(now * 0.003);
+    for (var k = 0; k < 4; k++) {
+      ctx.save();
+      ctx.translate(CX, cy);
+      ctx.rotate(k * Math.PI / 2 + now * 0.00035);
+      var rg = ctx.createLinearGradient(0, 0, 78 * pulse, 0);
+      rg.addColorStop(0, 'rgba(255,240,200,0.8)');
+      rg.addColorStop(1, 'rgba(255,240,200,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0, -1.3, 78 * pulse, 2.6);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    // orbiting gold sparkles
+    ctx.fillStyle = '#ffe9a8';
+    for (var si2 = 0; si2 < starSparkles.length; si2++) {
+      var sp = starSparkles[si2];
+      var aa = sp.a + now * sp.sp;
+      var rr2 = sp.r * (0.85 + 0.3 * Math.sin(now * 0.002 + sp.ph));
+      ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 0.005 + sp.ph * 3));
+      ctx.fillRect(CX + Math.cos(aa) * rr2 - 1.4, cy + Math.sin(aa) * rr2 * 0.72 - 1.4, 2.8, 2.8);
+    }
+    ctx.globalAlpha = 1;
     // four-point sparkle with concave sides
     ctx.shadowColor = '#ffb347';
     ctx.shadowBlur = 22;

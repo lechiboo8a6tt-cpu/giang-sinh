@@ -164,7 +164,7 @@
   .envelope-wrap {
     position: absolute; left: 50%; top: 50%;
     transform: translate(-50%, -50%);
-    width: min(52vw, 270px);
+    width: min(46vw, 240px);
     transition: opacity .5s ease, transform .5s ease;
     z-index: 4;
   }
@@ -176,8 +176,16 @@
   }
   .envelope .body {
     position: absolute; inset: 0;
-    background: linear-gradient(160deg, #e5383b, #ba1826 70%);
+    background:
+      linear-gradient(115deg, transparent 49.6%, rgba(0,0,0,.20) 50%, transparent 50.4%),
+      linear-gradient(-115deg, transparent 49.6%, rgba(0,0,0,.20) 50%, transparent 50.4%),
+      linear-gradient(160deg, #f04b57, #ba1826 72%);
     border-radius: 6px;
+  }
+  .envelope .body::after {
+    content: ""; position: absolute; left: 9%; right: 9%; top: 0; height: 36%;
+    background: linear-gradient(180deg, #fff8ec, #f0dcba);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
   .envelope .flap {
     position: absolute; left: 0; right: 0; top: 0; height: 52%;
@@ -193,7 +201,7 @@
   .envelope.open .flap { transform: rotateX(168deg); }
   .envelope .seal2 {
     position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
-    width: 42px; height: 42px; border-radius: 50%;
+    width: 34px; height: 34px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ffd76a, #c98a12 75%);
     box-shadow: 0 3px 10px rgba(0,0,0,.4);
     display: flex; align-items: center; justify-content: center;
@@ -305,7 +313,7 @@
   .photo .art { display: block; width: 100%; aspect-ratio: 1/1.08; }
   .photo .cap { display: block; margin-top: 7px; font-size: 12px; font-style: italic; }
   .photo .art::after {
-    content: "Ảnh sẽ cài sau";
+    content: "";
     display: flex; align-items: center; justify-content: center; height: 100%;
     color: rgba(255,255,255,.88); font-style: italic; font-size: 12.5px;
     text-shadow: 0 1px 6px rgba(0,0,0,.35);
@@ -315,6 +323,7 @@
   .art.a3 { background: linear-gradient(140deg, #7ee2a0, #1e7d46); }
   .art.a4 { background: linear-gradient(140deg, #8ec5ff, #38618c); }
   .art.a5 { background: linear-gradient(140deg, #d3a6ff, #7b2ff7); }
+  .photo .art, #lbArt { box-shadow: inset 0 -18px 24px rgba(0,0,0,.25), inset 0 10px 18px rgba(255,255,255,.35); }
   .photo.p1 { left: 17%; top: 13%; transform: rotate(-5deg); }
   .photo.p2 { left: 23%; top: 31%; transform: rotate(3deg); width: 72px; z-index: 2; }
   .photo.p3 { left: 10%; top: 58%; transform: rotate(-3deg); width: 104px; }
@@ -328,7 +337,7 @@
 
   #closeLetter {
     position: fixed; top: max(14px, env(safe-area-inset-top)); right: 16px; z-index: 25;
-    width: 42px; height: 42px; border-radius: 50%;
+    width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid rgba(255,255,255,.3); background: rgba(10,22,34,.75);
     color: #fff; font-size: 20px; cursor: pointer; line-height: 1;
   }
@@ -348,7 +357,7 @@
   }
   #lbArt { width: 100%; aspect-ratio: 1/1.05; }
   #lbArt::after {
-    content: "Ảnh sẽ cài sau";
+    content: "";
     display: flex; align-items: center; justify-content: center; height: 100%;
     color: rgba(255,255,255,.88); font-family: Georgia, serif; font-style: italic; font-size: 17px;
     text-shadow: 0 1px 8px rgba(0,0,0,.35);
@@ -567,7 +576,7 @@
       bAng: i * 0.9, bAmp: 50 + Math.random() * 120
     });
   }
-  for (i = 0; i < 170; i++) {
+  for (i = 0; i < 420; i++) {
     snow.push({
       x: Math.random(), y: Math.random(),
       r: 0.8 + Math.random() * 1.9,
@@ -594,6 +603,7 @@
   var rotY = 0.6, rotVel = 0.18, dragging = false, lastX = 0, lastT = 0;
   var burstStartAt = null, currentBurst = 0, snowBoost = false;
   var swirlAngle = 0, swirlActive = false;
+  var treeGone = false;
   var downX = 0, downY = 0, downTime = 0, moved = 0;
 
   canvas.addEventListener('pointerdown', function (e) {
@@ -657,6 +667,41 @@
     for (var i = 0; i < bflyEls.length; i++) {
       bflyEls[i].style.transform = '';
       bflyEls[i].classList.remove('swirl');
+    }
+  }
+
+  var photoBaseRot = [-5, 3, -3, -4, 4];
+  function capturePhotos() {
+    var els = letterOverlay.querySelectorAll('.photo');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el._bx = el.offsetLeft + el.offsetWidth / 2;
+      el._by = el.offsetTop + el.offsetHeight / 2;
+      el._baseRot = photoBaseRot[i % photoBaseRot.length];
+      el.style.transition = 'none';
+    }
+  }
+  function updatePhotoOrbit(now) {
+    var scy = H / 2;
+    var els = letterOverlay.querySelectorAll('.photo');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el._bx === undefined) continue;
+      var dx4 = el._bx - CX, dy4 = el._by - scy;
+      var dist4 = Math.hypot(dx4, dy4);
+      var factor4 = 0.35 + 140 / (dist4 + 120);
+      var aa4 = Math.atan2(dy4, dx4) + swirlAngle * factor4;
+      var nr4 = dist4 * (1 + 0.05 * Math.sin(now * 0.0016 + i * 1.9));
+      var nx4 = CX + Math.cos(aa4) * nr4;
+      var ny4 = scy + Math.sin(aa4) * nr4;
+      el.style.transform = 'translate(' + (nx4 - el._bx) + 'px,' + (ny4 - el._by) + 'px) rotate(' + (el._baseRot + swirlAngle * factor4 * 57.3) + 'deg)';
+    }
+  }
+  function clearPhotoOrbit() {
+    var els = letterOverlay.querySelectorAll('.photo');
+    for (var i = 0; i < els.length; i++) {
+      els[i].style.transform = '';
+      els[i].style.transition = '';
     }
   }
 
@@ -786,11 +831,12 @@
       if (bp >= 1) {
         burstStartAt = null;
         currentBurst = 0;
-        swirlAngle = 0;
-        swirlActive = false;
-        clearButterflySwirl();
+        treeGone = true;
+        canvas.style.opacity = '1';
         openLetter();
       }
+    } else if (letterOverlay.classList.contains('show')) {
+      swirlAngle += dt * 0.35;
     } else if (swirlAngle > 0.01) {
       swirlAngle *= Math.exp(-dt * 6);
     } else if (swirlActive) {
@@ -798,6 +844,7 @@
       clearButterflySwirl();
     }
     if (swirlActive) updateButterflySwirl(now);
+    if (letterOverlay.classList.contains('show')) updatePhotoOrbit(now);
 
     ctx.clearRect(0, 0, W, H);
 
@@ -836,12 +883,14 @@
 
     drawSnowGround();
 
-    ctx.globalCompositeOperation = 'lighter';
-    drawDots(dots, now, true);
-    drawDots(garland, now, false);
-    ctx.globalCompositeOperation = 'source-over';
-    drawDots(ornaments, now, false);
-    drawStar(now);
+    if (!treeGone) {
+      ctx.globalCompositeOperation = 'lighter';
+      drawDots(dots, now, true);
+      drawDots(garland, now, false);
+      ctx.globalCompositeOperation = 'source-over';
+      drawDots(ornaments, now, false);
+      drawStar(now);
+    }
   }
   requestAnimationFrame(frame);
 
@@ -860,6 +909,7 @@
     envelopeWrap.classList.remove('gone');
     letterCard.classList.remove('show');
     letterOverlay.classList.add('show');
+    capturePhotos();
   }
   envelope.addEventListener('click', function () {
     envelope.classList.add('open');
@@ -871,6 +921,8 @@
   document.getElementById('closeLetter').addEventListener('click', function () {
     letterOverlay.classList.remove('show');
     snowBoost = false;
+    treeGone = false;
+    clearPhotoOrbit();
   });
   var photoEls = document.querySelectorAll('.photo');
   for (var pi = 0; pi < photoEls.length; pi++) {
